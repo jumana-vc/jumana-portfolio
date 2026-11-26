@@ -77,12 +77,25 @@ const projectTrack = document.querySelector(".projects-track");
 const progressFill = document.querySelector(".progress-fill");
 
 let projectScrollDistance = 0;
+let dragOffset = 0;
+
+const mobileProjects = window.matchMedia("(max-width: 768px)");
 
 function setupHorizontalProjects() {
 
     if (!projectSection || !projectTrack || !projectWindow) return;
 
-    // Reset position before measuring
+    // MOBILE — NATIVE TOUCH SCROLL
+    if (mobileProjects.matches) {
+
+        projectSection.style.height = "auto";
+        projectTrack.style.transform = "none";
+
+        updateMobileProgress();
+        return;
+    }
+
+    // DESKTOP — ORIGINAL HORIZONTAL SCROLL
     projectTrack.style.transform = "translate3d(0, 0, 0)";
 
     const trackWidth = projectTrack.scrollWidth;
@@ -93,7 +106,6 @@ function setupHorizontalProjects() {
         trackWidth - windowWidth
     );
 
-    // Extra vertical scrolling space
     projectSection.style.height =
         `${window.innerHeight + projectScrollDistance}px`;
 
@@ -103,6 +115,7 @@ function setupHorizontalProjects() {
 function updateHorizontalProjects() {
 
     if (!projectSection || !projectTrack) return;
+    if (mobileProjects.matches) return;
 
     const sectionTop =
         projectSection.getBoundingClientRect().top;
@@ -112,35 +125,139 @@ function updateHorizontalProjects() {
         Math.min(-sectionTop, projectScrollDistance)
     );
 
+    const finalScroll = Math.max(
+        0,
+        Math.min(scrolled + dragOffset, projectScrollDistance)
+    );
+
     const progress = projectScrollDistance > 0
-        ? scrolled / projectScrollDistance
+        ? finalScroll / projectScrollDistance
         : 0;
 
-    // Move cards horizontally
     projectTrack.style.transform =
-        `translate3d(${-scrolled}px, 0, 0)`;
+        `translate3d(${-finalScroll}px, 0, 0)`;
 
-    // Update progress indicator
     if (progressFill) {
         progressFill.style.width = `${progress * 100}%`;
     }
 }
 
+// MOBILE PROGRESS
+function updateMobileProgress() {
+
+    if (!mobileProjects.matches || !projectWindow) return;
+
+    const maxScroll =
+        projectWindow.scrollWidth - projectWindow.clientWidth;
+
+    const progress = maxScroll > 0
+        ? projectWindow.scrollLeft / maxScroll
+        : 0;
+
+    if (progressFill) {
+        progressFill.style.width = `${progress * 100}%`;
+    }
+}
+
+// LAPTOP TOUCHPAD — HORIZONTAL TWO-FINGER SWIPE
+projectWindow?.addEventListener("wheel", (e) => {
+
+    if (mobileProjects.matches) return;
+
+    // Detect horizontal touchpad movement
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+
+        e.preventDefault();
+
+        const sectionTop =
+            projectSection.getBoundingClientRect().top;
+
+        const scrolled = Math.max(
+            0,
+            Math.min(-sectionTop, projectScrollDistance)
+        );
+
+        dragOffset += e.deltaX;
+
+        // Keep scrolling within project limits
+        dragOffset = Math.max(
+            -scrolled,
+            Math.min(
+                dragOffset,
+                projectScrollDistance - scrolled
+            )
+        );
+
+        updateHorizontalProjects();
+    }
+
+}, { passive: false });
+
+// DESKTOP — MOUSE DRAG
+let isDragging = false;
+let startX = 0;
+let startDragOffset = 0;
+
+projectWindow?.addEventListener("pointerdown", (e) => {
+
+    if (mobileProjects.matches) return;
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+
+    isDragging = true;
+    startX = e.clientX;
+    startDragOffset = dragOffset;
+
+    projectWindow.setPointerCapture(e.pointerId);
+    projectWindow.classList.add("is-dragging");
+
+});
+
+projectWindow?.addEventListener("pointermove", (e) => {
+
+    if (!isDragging) return;
+
+    const movement = startX - e.clientX;
+
+    dragOffset = Math.max(
+        -projectScrollDistance,
+        Math.min(
+            startDragOffset + movement,
+            projectScrollDistance
+        )
+    );
+
+    updateHorizontalProjects();
+
+});
+
+function stopProjectDragging() {
+
+    isDragging = false;
+    projectWindow?.classList.remove("is-dragging");
+
+}
+
+projectWindow?.addEventListener("pointerup", stopProjectDragging);
+projectWindow?.addEventListener("pointercancel", stopProjectDragging);
+projectWindow?.addEventListener("lostpointercapture", stopProjectDragging);
+
+// EVENT LISTENERS
 window.addEventListener(
     "scroll",
     updateHorizontalProjects,
     { passive: true }
 );
 
-window.addEventListener(
-    "resize",
-    setupHorizontalProjects
+projectWindow?.addEventListener(
+    "scroll",
+    updateMobileProgress,
+    { passive: true }
 );
 
+window.addEventListener("resize", setupHorizontalProjects);
 window.addEventListener("load", setupHorizontalProjects);
 
 setupHorizontalProjects();
-
 /* ==========================================
    TECHNOLOGIES — SILVER REVEAL ANIMATION
 ========================================== */

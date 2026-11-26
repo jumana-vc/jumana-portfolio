@@ -216,15 +216,21 @@ nav a:hover {
     color: black;
 }
 
-/* MOBILE */
+/* ==========================================
+   MOBILE RESPONSIVE - NAVBAR & HOME
+========================================== */
 
 @media (max-width: 768px) {
+
+    /* NAVBAR */
+
     .navbar {
-        padding: 25px;
+        padding: 20px 6%;
     }
 
     nav {
         gap: 12px;
+        flex-wrap: wrap;
     }
 
     nav a {
@@ -235,50 +241,85 @@ nav a:hover {
         display: none;
     }
 
+
+    /* HOME SECTION */
+
     .hero {
+        height: auto;
+        min-height: 100svh;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: flex-start;
-        padding: 120px 8% 130px;
+        padding: 110px 8% 45px;
+        overflow: hidden;
+        position: relative;
     }
 
     .hero-left,
     .hero-right {
         width: 100%;
+        position: relative;
+        z-index: 3;
+    }
+
+    .hero-left {
+        margin-top: 15px;
     }
 
     .hero-center {
-        width: 75%;
-        height: 55%;
-        opacity: 0.5;
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        width: 100%;
+        height: auto;
+        opacity: 1;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        margin: 10px auto 0;
+    }
+
+    .hero-photo {
+        width: clamp(250px, 75vw, 340px);
+    }
+
+    .hero-photo img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
     }
 
     .hero-right {
-        margin-top: 40px;
+        margin-top: 20px;
+        z-index: 3;
     }
 
     .animated-title h1 {
-        font-size: 50px;
+        font-size: clamp(36px, 10vw, 50px);
+        line-height: 1.1;
     }
 
     .hero-bottom {
-        bottom: 30px;
+        position: relative;
+        bottom: auto;
+        margin-top: 30px;
         flex-direction: column;
-        gap: 20px;
+        gap: 15px;
         align-items: flex-start;
     }
-}
-/* Fix Home Page Height */
 
-html, body {
+}
+
+
+/* ==========================================
+   HOME PAGE BASE RESET
+========================================== */
+
+html,
+body {
     margin: 0;
     padding: 0;
-}
-
-.hero {
-    height: 100vh;
-    min-height: 0;
-    overflow: hidden;
 }
 /* SECOND PAGE */
 
@@ -3010,4 +3051,404 @@ html, body {
     .skills-3d-glow {
         animation: none;
     }
+}
+/* ==========================================
+   FINAL MOBILE RESPONSIVE FIX
+   DESKTOP DESIGN UNCHANGED
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* NAVBAR */
+
+    .navbar {
+        position: absolute;
+        width: 100%;
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    nav {
+        gap: clamp(8px, 3vw, 15px);
+        flex-wrap: nowrap;
+    }
+
+    nav a {
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+
+    /* HERO LAYOUT */
+
+    .hero {
+        min-height: 100svh;
+        height: auto;
+        padding: 105px 7% 45px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 0;
+        overflow: hidden;
+    }
+
+    .hero-left {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .animated-title {
+        min-height: 100px;
+    }
+
+    .animated-title h1 {
+        font-size: clamp(38px, 10vw, 52px);
+        letter-spacing: -2px;
+        line-height: 1.05;
+    }
+
+    /* FIX PHOTO POSITION */
+
+    .hero-center {
+        position: relative;
+        top: auto;
+        left: auto;
+        bottom: auto;
+        transform: none;
+
+        width: 100%;
+        height: auto;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        margin: 15px auto 0;
+        z-index: 2;
+    }
+
+    .hero-photo {
+        width: min(78vw, 340px);
+        max-width: 100%;
+    }
+
+    .hero-photo img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* RIGHT SIDE TEXT */
+
+    .hero-right {
+        width: 100%;
+        margin: 25px 0 0;
+        text-align: left;
+    }
+
+    .hero-right .small-heading {
+        font-size: 11px;
+        animation: none;
+    }
+
+    .hero-right .description {
+        max-width: 100%;
+        font-size: 13px;
+        line-height: 1.8;
+        animation: none;
+        overflow: visible;
+    }
+
+    /* BOTTOM BUTTONS */
+
+    .hero-bottom {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        width: 100%;
+        margin-top: 30px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .buttons {
+        flex-wrap: wrap;
+    }
+
+    /* INTRO */
+
+    .intro-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .intro-image {
+        width: 100%;
+        height: 380px;
+    }
+
+    .intro-content h2 {
+        font-size: clamp(38px, 9vw, 50px);
+    }
+
+    /* EDUCATION */
+
+    .timeline-item {
+        width: 75%;
+    }
+
+    /* CONTACT */
+
+    .contact-footer {
+        margin-top: 65px;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    nav {
+        gap: 9px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .hero {
+        padding: 95px 6% 40px;
+    }
+
+    .animated-title h1 {
+        font-size: clamp(34px, 9vw, 44px);
+        letter-spacing: -1.5px;
+    }
+
+    .hero-photo {
+        width: min(82vw, 310px);
+    }
+
+    .hero-right {
+        margin-top: 20px;
+    }
+
+    .hero-bottom p {
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 12px 19px;
+        font-size: 11px;
+    }
+
+    .intro-section {
+        padding: 80px 6%;
+    }
+
+    .intro-image {
+        height: 320px;
+    }
+
+    .contact-writing-text {
+        font-size: 90px;
+    }
+
+}
+
+
+/* PREVENT MOBILE HORIZONTAL OVERFLOW */
+
+@media (max-width: 768px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    img,
+    svg {
+        max-width: 100%;
+    }
+
+}
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 100svh;
+        height: 100svh;
+        padding: 100px 3% 40px;
+        display: block;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-left {
+        position: absolute;
+        left: 3%;
+        top: 40%;
+        width: 27%;
+        z-index: 3;
+    }
+
+    .animated-title {
+        min-height: auto;
+    }
+
+    .animated-title h1 {
+        font-size: clamp(19px, 5vw, 32px);
+        letter-spacing: -1px;
+        line-height: 1.1;
+    }
+
+    .greeting {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        bottom: auto;
+        transform: translate(-50%, -50%);
+        width: 43%;
+        height: auto;
+        display: flex;
+        justify-content: center;
+        z-index: 2;
+    }
+
+    .hero-photo {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-right {
+        position: absolute;
+        top: 43%;
+        right: 3%;
+        width: 27%;
+        margin: 0;
+        z-index: 3;
+    }
+
+    .hero-right .small-heading {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero-right .description {
+        font-size: 9px;
+        line-height: 1.6;
+        max-width: 100%;
+        overflow: visible;
+    }
+
+    .hero-bottom {
+        position: absolute;
+        left: 7%;
+        right: 7%;
+        bottom: 25px;
+        width: auto;
+        margin: 0;
+    }
+}
+
+/* Mobile text animations */
+.hero-right .small-heading {
+    display: inline-block;
+    animation:
+        storyHeading3D 5s ease-in-out infinite,
+        headingGlow 4s ease-in-out infinite;
+}
+
+.hero-right .description {
+    animation:
+        descriptionReveal 2.5s steps(55, end) 0.8s both,
+        descriptionFloat 4s ease-in-out 3.5s infinite;
+}
+/* ==========================================
+   MOBILE PROJECTS — TOUCH HORIZONTAL SCROLL
+========================================== */
+
+@media (max-width: 768px) {
+
+    .projects-section {
+        height: auto !important;
+        min-height: auto;
+        padding-bottom: 35px;
+    }
+
+    .projects-sticky {
+        position: relative;
+        top: auto;
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+        padding: 45px 0;
+    }
+
+    .projects-window {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .projects-window::-webkit-scrollbar {
+        display: none;
+    }
+
+    .projects-track {
+        width: max-content;
+        transform: none !important;
+        will-change: auto;
+    }
+
+    .projects-track .project-card {
+        scroll-snap-align: center;
+    }
+
+}
+/* DESKTOP PROJECT MOUSE DRAG */
+
+@media (min-width: 769px) {
+
+    .projects-window {
+        cursor: grab;
+    }
+
+    .projects-window.is-dragging {
+        cursor: grabbing;
+        user-select: none;
+    }
+
 }
